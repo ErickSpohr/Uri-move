@@ -18,4 +18,11 @@ void main() {
       false,
     );
   });
+
+  test('sem preferência salva, usa o tema escuro', () async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = ThemeController();
+    await controller.load();
+    expect(controller.themeMode, ThemeMode.dark);
+  });
 }

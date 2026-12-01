@@ -53,4 +53,20 @@ void main() {
       ),
     );
   });
+
+  test('erro 500 genérico vira mensagem em português com orientação', () async {
+    final client = MockClient(
+      (_) async => http.Response('{"message":"Server Error"}', 500),
+    );
+    final api = ApiClient(baseUrl: baseUrl, client: client);
+
+    await expectLater(
+      api.post('/rides', body: {}),
+      throwsA(isA<ApiException>().having(
+        (e) => e.message,
+        'message',
+        'Ocorreu um erro no servidor. Tente novamente em alguns instantes.',
+      )),
+    );
+  });
 }
