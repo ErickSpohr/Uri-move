@@ -131,7 +131,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthController>();
 
-    return Scaffold(
+    return DiscardGuard(
+      isDirty: () =>
+          !auth.busy &&
+          [
+            _nameController,
+            _emailController,
+            _raController,
+            _phoneController,
+            _passwordController,
+            _confirmController,
+          ].any((c) => c.text.isNotEmpty),
+      child: Scaffold(
       appBar: AppBar(title: const Text('Criar conta')),
       body: SafeArea(
         child: _loadingRefs
@@ -336,6 +347,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
       ),
+    ),
     );
   }
 }

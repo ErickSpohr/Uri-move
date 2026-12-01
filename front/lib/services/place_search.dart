@@ -74,12 +74,46 @@ class PlaceSearch {
       ? {}
       : {'User-Agent': 'URIMove/1.0 (app de caronas da URI; Android)'};
 
-  /// Photon primeiro (melhor para autocompletar); se falhar, Nominatim.
+  /// Busca em cascata: Photon; se vazio, Nominatim; se ainda vazio e a busca
+  /// tiver número de casa, repete sem o número (ruas sem numeração no OSM).
   Future<List<PlaceSuggestion>> search(
     String query, {
     (double, double)? near,
   }) async {
     final bias = near ?? defaultBias;
+    var results = await _searchPhoton(query, bias);
+    if (results.isNotEmpty) return results;
+    results = await _searchNominatimSafe(query, bias);
+    if (results.isNotEmpty) return results;
+    final street = stripHouseNumber(query);
+    if (street == query) return results;
+    results = await _searchPhoton(street, bias);
+    if (results.isNotEmpty) return results;
+    return _searchNominatimSafe(street, bias);
+  }
+
+  /// Remove o número da casa ("Rua X 110", "Rua X, 110") para buscar só a rua.
+  static String stripHouseNumber(String query) {
+    final stripped = query.replaceFirst(RegExp(r'[,\s]+\d+[a-zA-Z]?\s*$'), '').trim();
+    return stripped.length >= 3 ? stripped : query;
+  }
+
+  Future<List<PlaceSuggestion>> _searchNominatimSafe(
+    String query,
+    (double, double) bias,
+  ) async {
+    try {
+      return await _searchNominatim(query, bias);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Photon (melhor para autocompletar); em falha de rede/status, Nominatim.
+  Future<List<PlaceSuggestion>> _searchPhoton(
+    String query,
+    (double, double) bias,
+  ) async {
     try {
       final uri = Uri.https('photon.komoot.io', '/api/', {
         'q': query,

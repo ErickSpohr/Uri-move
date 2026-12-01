@@ -63,6 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _addVehicle() async {
     final created = await showDialog<Vehicle>(
       context: context,
+      barrierDismissible: false,
       builder: (_) => const VehicleDialog(),
     );
     if (created == null || !mounted) {
@@ -78,6 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _editVehicle(Vehicle vehicle) async {
     final updated = await showDialog<Vehicle>(
       context: context,
+      barrierDismissible: false,
       builder: (_) => VehicleDialog(vehicle: vehicle),
     );
     if (updated == null || !mounted) {
@@ -98,6 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _editProfile(User user) async {
     final saved = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (_) => _EditProfileDialog(user: user),
     );
     if (saved == true && mounted) {
