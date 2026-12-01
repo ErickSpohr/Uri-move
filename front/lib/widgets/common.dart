@@ -177,3 +177,49 @@ class AppLogo extends StatelessWidget {
     );
   }
 }
+
+/// Intercepta o "voltar" (botão da AppBar, gesto ou tecla do sistema) e pede
+/// confirmação quando [isDirty] indica dados não salvos. `Navigator.pop`
+/// explícito (ex.: após salvar) não passa por aqui.
+class DiscardGuard extends StatelessWidget {
+  const DiscardGuard({super.key, required this.isDirty, required this.child});
+
+  final bool Function() isDirty;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final navigator = Navigator.of(context);
+        if (!isDirty() || await _confirm(context)) {
+          navigator.pop();
+        }
+      },
+      child: child,
+    );
+  }
+
+  static Future<bool> _confirm(BuildContext context) async {
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Descartar alterações?'),
+        content: const Text('Os dados preenchidos nesta tela serão perdidos.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Continuar editando'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Descartar'),
+          ),
+        ],
+      ),
+    );
+    return discard ?? false;
+  }
+}

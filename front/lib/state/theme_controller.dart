@@ -5,14 +5,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ThemeController extends ChangeNotifier {
   static const _storageKey = 'dark_mode_enabled';
 
-  bool _darkMode = false;
+  // Escuro por padrão: preferido por 56% no questionário com estudantes.
+  bool _darkMode = true;
 
   bool get darkMode => _darkMode;
   ThemeMode get themeMode => _darkMode ? ThemeMode.dark : ThemeMode.light;
 
   Future<void> load() async {
     final preferences = await SharedPreferences.getInstance();
-    _darkMode = preferences.getBool(_storageKey) ?? false;
+    _darkMode = preferences.getBool(_storageKey) ?? true;
     notifyListeners();
   }
 
