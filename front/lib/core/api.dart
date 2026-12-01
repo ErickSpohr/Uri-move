@@ -220,10 +220,41 @@ class ApiClient {
     return decoded;
   }
 
+  /// Mensagens padrão do Laravel sem tradução; substituídas por [_fallbackMessage].
+  static const _frameworkDefaults = {
+    'Server Error',
+    'Not Found',
+    'Forbidden',
+    'This action is unauthorized.',
+  };
+
+  /// Mensagem por status quando o servidor não envia uma mensagem utilizável.
+  /// Cada texto indica a ação de recuperação (heurística 6 de Nielsen).
+  static String _fallbackMessage(int statusCode) {
+    if (statusCode == 401) return 'Sua sessão expirou. Entre novamente.';
+    if (statusCode == 403) return 'Você não tem permissão para fazer isso.';
+    if (statusCode == 404) {
+      return 'Não encontramos o que você procurou. Ele pode ter sido removido; '
+          'atualize a tela e tente de novo.';
+    }
+    if (statusCode == 409) {
+      return 'Os dados mudaram enquanto você usava a tela. Atualize e tente de novo.';
+    }
+    if (statusCode == 429) {
+      return 'Muitas tentativas seguidas. Aguarde um minuto e tente de novo.';
+    }
+    if (statusCode >= 500) {
+      return 'Ocorreu um erro no servidor. Tente novamente em alguns instantes.';
+    }
+    return 'Não foi possível concluir a ação. Confira os dados e tente novamente.';
+  }
+
   String _extractMessage(dynamic decoded, int statusCode) {
     if (decoded is Map<String, dynamic>) {
       final message = decoded['message'];
-      if (message is String && message.isNotEmpty) {
+      if (message is String &&
+          message.isNotEmpty &&
+          !_frameworkDefaults.contains(message)) {
         return message;
       }
       final errors = decoded['errors'];
@@ -236,7 +267,7 @@ class ApiClient {
         }
       }
     }
-    return 'Erro na requisição ($statusCode).';
+    return _fallbackMessage(statusCode);
   }
 }
 

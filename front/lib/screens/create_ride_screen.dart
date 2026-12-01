@@ -172,6 +172,7 @@ class _CreateRideScreenState extends State<CreateRideScreen> {
   Future<void> _addVehicle() async {
     final created = await showDialog<Vehicle>(
       context: context,
+      barrierDismissible: false,
       builder: (_) => const VehicleDialog(),
     );
     if (created != null && mounted) {

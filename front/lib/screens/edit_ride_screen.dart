@@ -23,6 +23,9 @@ class _EditRideScreenState extends State<EditRideScreen> {
   late int _seats;
   late final TextEditingController _notes;
   bool _saving = false;
+  late final DateTime _initialDate;
+  late final TimeOfDay _initialTime;
+  late final int _initialSeats;
 
   int get _maxSeats => widget.ride.vehicle?.seats ?? 8;
 
@@ -38,7 +41,16 @@ class _EditRideScreenState extends State<EditRideScreen> {
     );
     _seats = ride.totalSeats;
     _notes = TextEditingController(text: ride.notes ?? '');
+    _initialDate = _date;
+    _initialTime = _time;
+    _initialSeats = _seats;
   }
+
+  bool get _dirty =>
+      _date != _initialDate ||
+      _time != _initialTime ||
+      _seats != _initialSeats ||
+      _notes.text != (widget.ride.notes ?? '');
 
   @override
   void dispose() {
@@ -103,7 +115,9 @@ class _EditRideScreenState extends State<EditRideScreen> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
+    return DiscardGuard(
+      isDirty: () => _dirty && !_saving,
+      child: Scaffold(
       appBar: AppBar(title: const Text('Editar carona')),
       body: SafeArea(
         child: ListView(
@@ -192,6 +206,7 @@ class _EditRideScreenState extends State<EditRideScreen> {
           ],
         ),
       ),
+    ),
     );
   }
 }
