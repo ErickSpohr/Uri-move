@@ -1,19 +1,85 @@
+<div align="center">
+
+<img src="front/assets/images/logo.png" alt="URI Move" width="160">
+
 # URI Move
 
-**Licença:** [MIT](LICENSE).
+**Caronas entre estudantes da URI, com segurança e custo dividido de forma justa.**
 
-Aplicativo de caronas para a comunidade acadêmica da URI. Reúne cadastro com verificação de e-mail institucional, veículos, oferta e solicitação de caronas e conversa em grupo entre motorista e passageiros confirmados.
+[![Baixar APK](https://img.shields.io/badge/Android-Baixar%20APK-0B6E99?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ErickSpohr/Uri-move/releases/download/apk/uri-move.apk)
 
-Consulte o [backlog do projeto](BACKLOG.md) para acompanhar prioridades, critérios de aceite e validações pendentes.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+
+</div>
+
+---
+
+## Sobre
+
+Quem precisa de carona até a URI costuma depender de grupos de mensagens, onde as ofertas se perdem e não há como saber se a pessoa é mesmo da universidade. O **URI Move** organiza isso em um aplicativo exclusivo para a comunidade acadêmica: só entra quem tem e-mail institucional, as caronas são buscadas por destino e horário, e o valor é calculado para dividir o combustível de forma justa.
+
+Projeto desenvolvido por estudantes de Ciência da Computação da **URI Santo Ângelo** nas disciplinas de Interação Humano-Computador e Projeto Integrador II (extensão), seguindo o processo de design centrado no usuário: questionário com 27 estudantes, protótipos de baixa e alta fidelidade e avaliação com usuários.
+
+## Telas
+
+<p align="center">
+  <img src="docs/screenshots/login.jpg" width="200" alt="Tela de entrada">
+  <img src="docs/screenshots/explorar.jpg" width="200" alt="Explorar caronas">
+  <img src="docs/screenshots/publicar.jpg" width="200" alt="Publicar carona">
+</p>
+<p align="center">
+  <img src="docs/screenshots/caronas.jpg" width="200" alt="Minhas caronas">
+  <img src="docs/screenshots/cadastro.jpg" width="200" alt="Criar conta">
+  <img src="docs/screenshots/veiculo.jpg" width="200" alt="Cadastrar veículo">
+</p>
+
+## Funcionalidades
+
+| | |
+| --- | --- |
+| 🔐 **Acesso seguro** | Cadastro só com e-mail institucional da URI, verificado por código |
+| 🗺️ **Busca com mapa** | Filtros por destino, data e período, com o trajeto desenhado no mapa |
+| ⛽ **Preço justo** | Valor sugerido pela distância, consumo do veículo e desvio até o embarque; o motorista só pode reduzir |
+| 📍 **Ponto de embarque** | O passageiro marca no mapa onde vai esperar |
+| 🚗 **Acompanhar o carro** | Posição do motorista em tempo real e aviso quando ele está chegando |
+| 💬 **Chat** | Conversa por carona, sem expor o telefone |
+| 🔔 **Notificações** | Pedidos, aceites, mensagens e alerta "Me avise quando aparecer" |
+| 🔁 **Carona semanal** | Publica a mesma carona em vários dias da semana |
+| ⭐ **Confiança** | Avaliações, denúncia e bloqueio de usuários |
+| 🌙 **Tema escuro** | Ativado por padrão, com opção de trocar |
+
+## Arquitetura
+
+```
+ App Android (APK) ─┐                                   ┌─ PostgreSQL (Supabase)
+                    ├─ HTTPS/JSON ─►  API Laravel  ─────┤
+ Site (Vercel) ─────┘   (Sanctum)      (Render)         └─ E-mail (Brevo)
+                                          │
+                                          ├─ Firebase Cloud Messaging ─► notificações no APK
+                                          └─ Web Push ─────────────────► notificações no site
+```
+
+O site e o APK são o mesmo código Flutter e usam a mesma API. Mapas: OpenStreetMap; rotas: OSRM; busca de endereços: Photon e Nominatim.
+
+| Camada | Tecnologias |
+| --- | --- |
+| App | Flutter 3.47 (Dart), Material Design 3 |
+| API | Laravel 13, PHP 8.4, Sanctum |
+| Banco | PostgreSQL (Supabase) |
+| Hospedagem | Render (API), Vercel (site), GitHub Releases (APK) |
+| CI | GitHub Actions: testes do Flutter e do Laravel e geração do APK |
 
 ## Estrutura
 
 - `backend/`: API Laravel, autenticação com Sanctum e PostgreSQL.
-- `front/`: aplicativo Flutter, com versão web hospedada na Vercel.
-- `backend/app/Services/`: geração e validação de códigos separadas do transporte de e-mail.
+- `front/`: aplicativo Flutter, com versão web hospedada na Vercel e APK Android.
 - `backend/render.yaml`: modelo de deploy da API no Render, sem credenciais reais.
+- `.github/workflows/`: integração contínua e geração do APK.
 
-O chat consulta novas mensagens periodicamente; não utiliza WebSockets.
+Consulte o [backlog do projeto](BACKLOG.md) para acompanhar prioridades e validações pendentes.
 
 ## Executar localmente
 
@@ -90,3 +156,7 @@ Antes de publicar novos arquivos, revise o conteúdo de `git diff --cached`. Os 
 ## Licença
 
 Este projeto é distribuído sob a licença [MIT](LICENSE). Copyright (c) 2026 foxx054. As dependências mantêm suas respectivas licenças.
+
+---
+
+<p align="center">Desenvolvido por estudantes de Ciência da Computação da URI Santo Ângelo · 2026</p>
