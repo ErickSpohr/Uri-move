@@ -4,7 +4,7 @@
 
 # URI Move
 
-**Caronas entre estudantes da URI, com segurança e custo dividido de forma justa.**
+**Protótipo acadêmico de um app de caronas entre estudantes da URI.**
 
 [![Baixar APK](https://img.shields.io/badge/Android-Baixar%20APK-0B6E99?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ErickSpohr/Uri-move/releases/download/apk/uri-move.apk)
 
@@ -14,6 +14,9 @@
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 </div>
+
+> [!WARNING]
+> **Projeto acadêmico, sem vínculo oficial com a URI.** O URI Move foi criado por estudantes como trabalho de disciplina e **não é um serviço oficial, endossado ou mantido pela universidade**. O nome e a identidade visual da URI aparecem apenas para contextualizar o trabalho. O aplicativo é um protótipo: não há garantia de funcionamento, de disponibilidade nem de segurança dos dados, e não deve ser usado para combinar caronas reais.
 
 ---
 
