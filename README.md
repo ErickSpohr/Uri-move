@@ -6,6 +6,7 @@
 
 **Protótipo acadêmico de um app de caronas entre estudantes da URI.**
 
+[![Acessar o site](https://img.shields.io/badge/Web-Acessar%20o%20site-0B6E99?style=for-the-badge&logo=googlechrome&logoColor=white)](https://uri-move-front.vercel.app/)
 [![Baixar APK](https://img.shields.io/badge/Android-Baixar%20APK-0B6E99?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ErickSpohr/Uri-move/releases/download/apk/uri-move.apk)
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
